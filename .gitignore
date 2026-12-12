@@ -1,0 +1,17 @@
+# local test output
+diag.txt
+detect.txt
+t1.txt
+t2.txt
+*.log
+
+# build/packaging leftovers
+dist/
+obj/
+bin/
+*.pdb
+
+# editor
+.vs/
+.vscode/
+*.user
