@@ -51,6 +51,17 @@ running scripts is disabled on this system.
 
 ---
 
+## 在 LTSC 上 / On LTSC
+
+不是「LTSC 专属」——根因是执行策略，与版本分支无关。但 LTSC 上有两点实际差别：
+
+1. **stock LTSC 最容易踩这个 bug**：干净镜像从没设置过执行策略，五个作用域全 `Undefined`，生效值就是默认的 `Restricted`；而被 GPO 设成 `RemoteSigned` 的企业机器反而不触发。所以它看起来像「LTSC 特有问题」，其实只是默认策略恰好最严。
+2. **LTSC 没有功能更新**：只收安全更新，不会因为升级到 22H2/23H2 而重新部署 Defender 组件，删除结果比消费版更耐用。
+
+但 Defender 的**平台更新**仍会通过 Windows Update 下发，可能重建 `WinDefend` 服务键；另外「LTSC 没商店所以不会被装回」这个流行说法在 IoT LTSC 上**不成立**（本机就装着 Microsoft Store）。实测数据、`DisableAntiSpyware` 的真实行为、以及未验证的环境见 [docs/ltsc.md](docs/ltsc.md)。
+
+---
+
 ## 快速开始
 
 1. 下载 [`DefenderRemoverFix.exe`](DefenderRemoverFix.exe)（单个 exe，两个脚本与上游图标都已内嵌，双击出菜单），或自行运行 `build.ps1` 编译。
